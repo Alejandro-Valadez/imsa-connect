@@ -1,0 +1,14 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const root = resolve(import.meta.dirname, '..');
+const read = name => readFileSync(resolve(root, name), 'utf8');
+const image = name => `data:image/jpeg;base64,${readFileSync(resolve(root, 'assets', name)).toString('base64')}`;
+let css = read('src/styles.css');
+for (const family of ['dm-sans', 'big-shoulders']) css = css.replaceAll(`__FONT_${family}__`, `data:font/woff2;base64,${readFileSync(resolve(root, 'assets', `${family}.woff2`)).toString('base64')}`);
+let js = read('src/app.js');
+for (const name of ['chicago']) js = js.replaceAll(`__IMAGE_${name}__`, image(`${name}.jpg`));
+const html = read('src/index.html').replace('/* APP_STYLES */', css).replace('/* APP_SCRIPT */', () => js);
+mkdirSync(resolve(root, 'deliverables'), { recursive: true });
+writeFileSync(resolve(root, 'index.html'), html);
+writeFileSync(resolve(root, 'deliverables/IMSA-Connect-Demo.html'), html);
+console.log(`Built standalone demo (${Math.round(Buffer.byteLength(html) / 1024)} KB). No server or network required.`);

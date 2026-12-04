@@ -1,0 +1,15 @@
+import { chromium } from '@playwright/test';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const root=resolve(import.meta.dirname,'..');
+const require=createRequire(import.meta.url);
+const config=require('../playwright.config.js');
+mkdirSync(resolve(root,'deliverables'),{recursive:true});
+const browser=await chromium.launch({headless:true,...config.use.launchOptions});
+const page=await browser.newPage({viewport:{width:1280,height:720}});
+await page.goto(pathToFileURL(resolve(root,'docs/presenter.html')).href);
+await page.pdf({path:resolve(root,'deliverables/IMSA-Connect-Briefing.pdf'),printBackground:true,preferCSSPageSize:true,tagged:true});
+await browser.close();
+console.log('Exported five-slide IMSA-Connect-Briefing.pdf.');

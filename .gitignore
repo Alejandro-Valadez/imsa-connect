@@ -1,0 +1,5 @@
+node_modules/
+.checks/
+test-results/
+playwright-report/
+deliverables/

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>IMSA Connect briefing</title>
+<style>
+  @font-face{font-family:'DM Sans';src:url('../assets/dm-sans.woff2') format('woff2');font-weight:100 1000}
+  @font-face{font-family:'Big Shoulders';src:url('../assets/big-shoulders.woff2') format('woff2');font-weight:500 900}
+  :root{--paper:#edf0f4;--surface:#fff;--sunken:#f5f7fa;--ink:#14233b;--ink-2:#2b3a55;--muted:#55627a;--line:#d6dde6;--primary:#1f3f9a;--signal:#f2b33d;--signal-soft:#fcefd3;--signal-ink:#6b4900;--on-dark:#d5dcea;--marigold:#f6c453;--sky:#b5d8f2;--pink:#f6bccb;--mint:#b4e0c6;--display:'Big Shoulders',Impact,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:#c9d0da;color:var(--ink);font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1,h2,h3,p{margin:0}
+  h1,h2{font-family:var(--display);font-weight:900;line-height:.9;text-transform:uppercase;letter-spacing:.005em}
+  h3{font-size:22px;line-height:1.25;font-weight:700}
+  p{font-size:18px;line-height:1.5;color:var(--ink-2)}
+  .slide{position:relative;width:1280px;height:720px;margin:24px auto;padding:44px 64px 64px;overflow:hidden;background:var(--paper);break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+  .brand{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--display);text-transform:uppercase}
+  .mark{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;background:var(--ink);color:var(--signal)}
+  .mark svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .status{font-size:15px;color:var(--muted)}
+  .kicker{font-size:17px;font-weight:600;color:var(--primary);margin-bottom:12px}
+  h2{font-size:84px;max-width:1100px}
+  .lede{max-width:860px;margin-top:16px;font-size:21px}
+  .footer{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .card{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .badge{display:inline-block;padding:4px 9px;border-radius:4px;background:var(--signal-soft);color:var(--signal-ink);font-size:14px;font-weight:650}
+
+  .cover{background:var(--ink);color:#fff}
+  .cover .brand{color:#fff}
+  .cover .mark{background:var(--signal);color:var(--ink)}
+  .cover .status,.cover .footer{color:var(--on-dark)}
+  .cover .footer{border-top-color:rgb(255 255 255 / .2)}
+  .cover-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;margin-top:24px}
+  .cover h1{font-size:150px;line-height:.84}
+  .cover .lede{color:var(--on-dark);max-width:560px}
+  .byline{margin-top:24px;font-size:17px;color:#fff;font-weight:600}
+  .flyers{display:grid;gap:14px}
+  .flyer{position:relative;padding:18px 22px 30px;border-radius:4px;color:var(--ink)}
+  .flyer:nth-child(1){background:var(--marigold);transform:rotate(-1.2deg)}
+  .flyer:nth-child(2){background:var(--sky);transform:rotate(.8deg);margin-left:28px}
+  .flyer:nth-child(3){background:var(--pink);transform:rotate(-.6deg)}
+  .flyer::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;border-top:2px dashed rgb(20 35 59 / .4);background:repeating-linear-gradient(90deg,transparent 0 27px,rgb(20 35 59 / .22) 27px 28px)}
+  .flyer span{font-size:14px;font-weight:650}
+  .flyer strong{display:block;margin:4px 0 2px;font:900 38px/.95 var(--display);text-transform:uppercase}
+  .flyer p{font-size:16px;color:var(--ink)}
+
+  .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;padding:0;list-style:none;counter-reset:step}
+  .journey li{counter-increment:step}
+  .journey li::before{content:counter(step);display:grid;place-items:center;width:40px;height:40px;margin-bottom:16px;border-radius:50%;background:var(--ink);color:#fff;font:800 22px/1 var(--display)}
+  .journey li.signal{border-color:var(--signal);box-shadow:inset 0 5px 0 var(--signal)}
+  .journey li.signal::before{background:var(--signal);color:var(--ink)}
+  .journey h3{margin-bottom:8px}
+  .journey p{font-size:17px}
+  .big-number{display:block;margin-top:10px;font:900 64px/1 var(--display);color:var(--ink)}
+  .big-number em{font-style:normal;color:var(--signal-ink)}
+  .banner{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px;padding:16px 22px;border-radius:10px;background:var(--ink);color:#fff;font-size:18px}
+  .banner span{color:var(--on-dark);font-size:16px}
+
+  .pilot-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:26px}
+  .pilot-panel{padding:24px;border-radius:10px;background:var(--ink);color:#fff}
+  .pilot-panel .lead{font:900 40px/1 var(--display);text-transform:uppercase;color:var(--signal);margin-bottom:12px}
+  .pilot-panel p{color:var(--on-dark);font-size:16px}
+  .scope-row{margin-top:14px;padding-top:14px;border-top:1px solid rgb(255 255 255 / .2)}
+  .scope-row strong{display:block;margin-bottom:4px;color:#fff;font-size:16px}
+  .questions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .questions .card{padding:18px}
+  .questions h3{margin-bottom:6px}
+  .questions p{font-size:16px}
+  .note{margin-top:12px;font-size:14px;color:var(--muted)}
+
+  .integration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .integration-grid h3{margin:14px 0 8px;font:800 34px/1 var(--display)}
+  .integration-grid p{font-size:16px;margin-top:8px}
+  .integration-grid strong{color:var(--ink)}
+  .integration-note{margin-top:20px;padding:12px 16px;border-left:4px solid var(--signal);background:var(--signal-soft);color:var(--signal-ink);font-size:16px}
+
+  .demo-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:22px}
+  .timeline{margin:0;padding:0;list-style:none}
+  .timeline li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .timeline li:last-child{border-bottom:0}
+  .time{font-size:15px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+  .timeline h3{font-size:17px}
+  .timeline p{font-size:15px;color:var(--muted)}
+  .discussion{padding:22px;border-radius:10px;background:var(--ink);color:#fff}
+  .discussion h3{font:800 34px/1 var(--display);margin-bottom:12px}
+  .prompt{padding:12px 0;border-top:1px solid rgb(255 255 255 / .2);font-size:17px;color:var(--on-dark)}
+  @page{size:13.333333in 7.5in;margin:0}
+  @media print{html,body{width:1280px;margin:0;padding:0;background:var(--paper)}.slide{margin:0}}
+</style>
+</head>
+<body>
+<main aria-label="IMSA Connect briefing, five slides">
+  <section class="slide cover" aria-labelledby="s1">
+    <div class="topline"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></svg></span>IMSA Connect</div><span class="status">Concept for S&amp;E, sample data</span></div>
+    <div class="cover-grid">
+      <div>
+        <h1 id="s1">Campus life in one place</h1>
+        <p class="lede">Students find events, clubs, and trips that match their interests. Residence Life sees what students want before planning.</p>
+        <p class="byline">A concept by Alejandro Valadez</p>
+      </div>
+      <div class="flyers" aria-label="Three parts of the concept">
+        <div class="flyer"><span>For students</span><strong>Find your thing</strong><p>Events and clubs sorted by your interests.</p></div>
+        <div class="flyer"><span>For Residence Life</span><strong>Plan with input</strong><p>See interest in a trip before committing to it.</p></div>
+        <div class="flyer"><span>On campus screens</span><strong>Public events</strong><p>What’s happening this week, nothing personal.</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>Concept for discussion. No live integrations.</span><span>1 of 5</span></div>
+  </section>
+
+  <section class="slide" aria-labelledby="s2">
+    <div class="topline"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></svg></span>IMSA Connect</div><span class="status">The demo in one sentence</span></div>
+    <p class="kicker">What the demo shows</p>
+    <h2 id="s2">One tap reaches Residence Life</h2>
+    <ol class="journey">
+      <li class="card"><h3>A student picks interests</h3><p>Adding Photography moves photo events and clubs to the top of their feed.</p></li>
+      <li class="card"><h3>They tap “I’m interested”</h3><p>On Chicago museum day, a proposed trip. The tap is a preference, not a registration.</p></li>
+      <li class="card signal"><h3>Residence Life sees it</h3><p>The same count updates in the staff overview.</p><span class="big-number">36 to <em>37</em></span></li>
+    </ol>
+    <div class="banner"><b>Campus screens show the same events.</b><span>Public events only. No profiles, messages, or package notices.</span></div>
+    <div class="footer"><span>Sample counts. Interest is not registration or leave approval.</span><span>2 of 5</span></div>
+  </section>
+
+  <section class="slide" aria-labelledby="s3">
+    <div class="topline"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></svg></span>IMSA Connect</div><span class="status">A proposed first pilot</span></div>
+    <p class="kicker">Start small</p>
+    <h2 id="s3">Test it in one hall first</h2>
+    <div class="pilot-grid">
+      <div class="pilot-panel">
+        <p class="lead">One hall, student volunteers, one Residence Life partner</p>
+        <div class="scope-row"><strong>Scope</strong><p>Interest profiles, event discovery, trip interest, a staff overview, and a public campus board.</p></div>
+        <div class="scope-row"><strong>Agree before launch</strong><p>Who takes part, the timeline, who owns it, privacy rules, and how feedback gets collected.</p></div>
+      </div>
+      <div>
+        <div class="questions">
+          <div class="card"><h3>Discovery</h3><p>Can students find an activity that fits their interests?</p></div>
+          <div class="card"><h3>Attendance</h3><p>Does interest turn into people showing up?</p></div>
+          <div class="card"><h3>Planning</h3><p>Does student input help RCs pick activities?</p></div>
+          <div class="card"><h3>Trust</h3><p>Do students know who can see their information?</p></div>
+        </div>
+        <p class="note">Questions a pilot would answer. No pilot has run yet, so there are no results.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Pilot scope and timing are open for discussion.</span><span>3 of 5</span></div>
+  </section>
+
+  <section class="slide" aria-labelledby="s4">
+    <div class="topline"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></svg></span>IMSA Connect</div><span class="status">Connections and dependencies</span></div>
+    <p class="kicker">Later, once access is confirmed</p>
+    <h2 id="s4">Connect school systems second</h2>
+    <div class="integration-grid">
+      <div class="card"><span class="badge">Planned connection</span><h3>REACH</h3><p><strong>Value:</strong> confirmed trips hand off to the approved leave process.</p><p><strong>Confirm first:</strong> available APIs, school access, permissions, and which system owns each record.</p></div>
+      <div class="card"><span class="badge">Depends on hardware</span><h3>Package lockers</h3><p><strong>Value:</strong> a private package notice and verified pickup.</p><p><strong>Confirm first:</strong> the vendor, its APIs, identity checks, and pickup rules.</p></div>
+      <div class="card"><span class="badge">Deployment decision</span><h3>Sign-in and screens</h3><p><strong>Value:</strong> school sign-in and a shared campus display.</p><p><strong>Confirm first:</strong> SSO, roles, session timeout, and what public screens may show.</p></div>
+    </div>
+    <p class="integration-note">The demo uses sample data and runs in the browser. It has no REACH connection, locker control, real messaging, or school accounts.</p>
+    <div class="footer"><span>No vendor relationship or school approval implied.</span><span>4 of 5</span></div>
+  </section>
+
+  <section class="slide" aria-labelledby="s5">
+    <div class="topline"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3ZM12 14v7"/></svg></span>IMSA Connect</div><span class="status">The S&amp;E conversation</span></div>
+    <p class="kicker">Four minutes, then questions</p>
+    <h2 id="s5">Show it, then shape it</h2>
+    <div class="demo-layout">
+      <ol class="timeline">
+        <li><span class="time">0:00–0:30</span><div><h3>Home</h3><p>Events, clubs, and updates in one place.</p></div></li>
+        <li><span class="time">0:30–1:00</span><div><h3>Profile, add Photography</h3><p>Interests decide what shows up first.</p></div></li>
+        <li><span class="time">1:00–1:45</span><div><h3>Events &amp; trips, Chicago museum day</h3><p>Tap “I’m interested.” The count goes to 37.</p></div></li>
+        <li><span class="time">1:45–2:30</span><div><h3>Residence Life view</h3><p>The same 37 shows up for staff.</p></div></li>
+        <li><span class="time">2:30–3:10</span><div><h3>Campus screen</h3><p>Public events for hallway screens.</p></div></li>
+        <li><span class="time">3:10–4:00</span><div><h3>Connections, then the pilot</h3><p>What needs confirming, and where to start.</p></div></li>
+      </ol>
+      <aside class="discussion">
+        <h3>Questions for Residence Life staff</h3>
+        <p class="prompt">Which student-engagement problem should this solve first?</p>
+        <p class="prompt">What would help RCs decide what to plan?</p>
+        <p class="prompt">Who should help define a small pilot?</p>
+      </aside>
+    </div>
+    <div class="footer"><span>The demo has a Guided tour and a Reset demo button.</span><span>5 of 5</span></div>
+  </section>
+</main>
+</body>
+</html>

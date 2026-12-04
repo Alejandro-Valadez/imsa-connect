@@ -1,0 +1,15 @@
+{
+  "name": "imsaconnect",
+  "version": "1.0.0",
+  "description": "An offline interactive campus community concept for IMSA Connect",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "playwright test"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  },
+  "private": true
+}
