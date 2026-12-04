@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const dir = import.meta.dirname, r = f => readFileSync(resolve(dir, f), 'utf8');
+const font = readFileSync(resolve(dir, 'assets/bricolage-latin.woff2')).toString('base64');
+const face = `@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url(data:font/woff2;base64,${font}) format("woff2")}`;
+const js = r('src/app.js').replace('/* DATA */', () => r('src/data.js'));
+const html = r('src/index.html').replace('/* FONT */', () => face).replace('/* APP */', () => r('src/app.css')).replace('/* SCRIPT */', () => js);
+mkdirSync(resolve(dir, 'dist'), { recursive: true });
+writeFileSync(resolve(dir, 'dist/index.html'), html);
+writeFileSync(resolve(dir, 'IMSA-Connect-v4.html'), html);
+console.log(`Built dist/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB)`);

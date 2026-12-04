@@ -1,11 +1,12 @@
 # IMSA Connect
 
-A student-built concept for campus life at IMSA: Residence Life events you can sign up for, student event requests, every club's meeting calendar, and club group chats in one app. It is a concept, not an official IMSA service. Every post, count, and message is sample content.
+A student-built concept for campus life at IMSA: Residence Life events you can sign up for, student event requests, every club's meeting calendar, and club group chats in one app. Try it at **https://imsa-connect.vercel.app**. It is a concept, not an official IMSA service. Every post, count, and message is sample content.
 
 ## Versions
 
 | Folder | What it is |
 | --- | --- |
+| `v4/` | The current app. Responsive desktop, tablet, and phone layouts in an Instagram-style design. Live at https://imsa-connect.vercel.app. |
 | `v3/` | Instagram-style app: feed, REACH sign-ups, requests, club calendar, chats, campus screen, auto-playing demo. Open `v3/IMSA-Connect-v3.html`. |
 | `v2/` | Club chat hub with ten switchable visual styles. |
 | repo root | The first presentation demo (below). |
